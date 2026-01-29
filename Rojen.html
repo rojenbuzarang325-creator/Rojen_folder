@@ -1,1 +1,229 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rojen Buzarang | IT Portfolio</title>
+  <style>
+    /* ✅ Global Reset & Modern Font */
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: #0f172a; /* Deep Navy Dark */
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* 🔹 Navigation (Blurred Blur) */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 1rem;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      color: #94a3b8;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav a:hover { color: #38bdf8; }
+
+    /* 🔹 Hero Header */
+    header {
+      padding: 6rem 1rem;
+      text-align: center;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    }
+    header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #38bdf8;
+      padding: 5px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+      transition: 0.4s ease;
+    }
+    header img:hover { transform: rotate(5deg) scale(1.05); }
+    header h1 {
+      font-size: 3rem;
+      margin: 1rem 0 0.5rem;
+      background: linear-gradient(to right, #fff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: #94a3b8; font-size: 1.1rem; }
+
+    /* 🔹 Content Sections */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    h2::after {
+      content: "";
+      height: 1px;
+      flex-grow: 1;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* 🔹 Glass Cards */
+    .card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      transition: 0.3s;
+    }
+    .card:hover {
+      background: rgba(30, 41, 59, 0.8);
+      border-color: #38bdf8;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* 🔹 Skills "Chips" */
+    .skills-container { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-chip {
+      background: rgba(56, 189, 248, 0.1);
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    /* 🔹 Footer */
+    footer {
+      text-align: center;
+      padding: 4rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    footer a { color: #38bdf8; text-decoration: none; }
+
+    /* 🔹 Scroll to Top */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      display: none;
+      box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <img src="profile.png" alt="Rojen Buzarang">
+    <h1>Rojen Buzarang</h1>
+    <p>IT Student • Philippines</p>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>I am an IT student dedicated to continuous learning and technical growth. I thrive on exploring new technologies and building projects that solve real-world problems. This portfolio serves as a timeline of my evolution in the tech space.</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="card">
+      <h3 style="color:#38bdf8; margin:0;">BS in Information Technology</h3>
+      <p style="margin-bottom:1.5rem;">2023 – Present</p>
+      <h3 style="color:#38bdf8; margin:0;">Senior High School – HUMSS</h3>
+      <p>Graduated 2024</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="card">
+      <h3>Technical</h3>
+      <div class="skills-container">
+        <span class="skill-chip">HTML5 / CSS3</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">SQL</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">Java</span>
+        <span class="skill-chip">Google Tools</span>
+      </div>
+      <h3 style="margin-top:2rem;">Soft Skills</h3>
+      <div class="skills-container">
+        <span class="skill-chip">Communication</span>
+        <span class="skill-chip">Teamwork</span>
+        <span class="skill-chip">Adaptability</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+      <h3>🚀 Academic Development</h3>
+      <p>Building logic-based applications and mastering data structures through university coursework.</p>
+    </div>
+    <div class="card">
+      <h3>🔍 Independent Exploration</h3>
+      <p>Investigating UI/UX principles and modern web frameworks outside of the classroom.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Rojen Buzarang | <a href="mailto:rojenbuzarang325@gmail.com">Contact Me</a></p>
+  </footer>
+
+  <button id="backToTop">↑</button>
+
+  <script>
+    const btn = document.getElementById("backToTop");
+    window.onscroll = () => {
+      btn.style.display = (window.scrollY > 400) ? "block" : "none";
+    };
+    btn.onclick = () => window.scrollTo({top: 0, behavior: 'smooth'});
+  </script>
+</body>
+</html>
