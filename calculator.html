@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Calculator</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            width: 350px;
+            background-color: #0d1117;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+
+        #display {
+            grid-column: span 4;
+            height: 80px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            color: white;
+            font-size: 2rem;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        button {
+            height: 80px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:active {
+            opacity: 0.7;
+        }
+
+        .equal {
+            background-color: #00ffd5;
+            color: #000;
+        }
+
+        .clear {
+            background-color: #ff0066;
+            color: white;
+            grid-column: span 1;
+        }
+
+        /* Adjusting layout to match your screenshot specifically */
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" disabled>
+    
+    <button onclick="appendValue('7')">7</button>
+    <button onclick="appendValue('8')">8</button>
+    <button onclick="appendValue('9')">9</button>
+    <button onclick="appendValue('/')">/</button>
+
+    <button onclick="appendValue('4')">4</button>
+    <button onclick="appendValue('5')">5</button>
+    <button onclick="appendValue('6')">6</button>
+    <button onclick="appendValue('*')">*</button>
+
+    <button onclick="appendValue('1')">1</button>
+    <button onclick="appendValue('2')">2</button>
+    <button onclick="appendValue('3')">3</button>
+    <button onclick="appendValue('-')">-</button>
+
+    <button onclick="appendValue('0')">0</button>
+    <button onclick="appendValue('.')">.</button>
+    <button class="equal" onclick="calculate()">=</button>
+    <button onclick="appendValue('+')">+</button>
+
+    <button onclick="square()">x²</button>
+    <button onclick="sqrt()">√</button>
+    <button onclick="appendValue('**')">^</button>
+    <button onclick="factorial()">!</button>
+
+    <button class="clear" onclick="clearDisplay()">C</button>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+        display.value += value;
+    }
+
+    function clearDisplay() {
+        display.value = '';
+    }
+
+    function calculate() {
+        try {
+            // Using Function() instead of eval() for slightly better practice
+            display.value = Function('"use strict";return (' + display.value + ')')();
+        } catch (e) {
+            display.value = 'Error';
+        }
+    }
+
+    function square() {
+        if (display.value) {
+            display.value = Math.pow(parseFloat(display.value), 2);
+        }
+    }
+
+    function sqrt() {
+        if (display.value) {
+            display.value = Math.sqrt(parseFloat(display.value));
+        }
+    }
+
+    function factorial() {
+        let n = parseInt(display.value);
+        if (n < 0) return display.value = "Error";
+        if (n === 0 || n === 1) return display.value = "1";
+        let result = 1;
+        for (let i = n; i > 1; i--) {
+            result *= i;
+        }
+        display.value = result;
+    }
+</script>
+
+</body>
+</html>
